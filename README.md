@@ -1,71 +1,65 @@
-# Firecrawl Product Scout
+# 🔥 Firecrawl Product Scout
 
-A tiny, dependency-free Python tool that turns any product or landing page
-into clean Markdown plus a small JSON summary — title, price hints,
-headings and links — using the [Firecrawl](https://firecrawl.dev) scrape API.
+**Premium price intelligence for any store.** Point it at competitor or
+supplier product pages and get a polished dashboard — cheapest price,
+market spread, competitor chart, price-history graph, ranking table and
+alerts — plus CSV, JSON and a PDF report. Zero dependencies, pure Python,
+powered by the [Firecrawl](https://firecrawl.dev) scrape API.
 
-Built for quick competitor and supplier checks: point it at a product page
-and get readable content you can diff, search or feed to an LLM, instead of
-raw HTML full of scripts and banners.
+## ✨ See it in 10 seconds (no API key)
 
-## Quick start
+```bash
+python3 scout.py --demo --out examples --pdf examples/report.pdf
+open examples/dashboard.html
+```
+
+Demo mode uses built-in sample data (4 stores, 5 days of history) so the
+dashboard, charts and PDF work instantly. Ready-made samples live in
+[`examples/`](examples/): `dashboard.html`, `report.pdf`, `compare.csv`,
+`summary.json`.
+
+## 🚀 Real data
 
 ```bash
 export FIRECRAWL_API_KEY=fc-your-key   # free key from firecrawl.dev
-python3 scout.py https://example.com/product-page --out out/
+python3 scout.py https://shop.example/vacuum https://rival.example/vacuum \
+  --csv out/compare.csv --pdf out/report.pdf \
+  --alert-below 700 --alert-drop-pct 10
 ```
 
-Output:
+Every run also writes:
 
-- `out/page.md` — the page as clean Markdown (main content only)
-- `out/summary.json` — title, description, price hints, headings, links, word count
+- `out/dashboard.html` — premium dark dashboard (KPI cards, bar chart,
+  SVG price-history line chart, ranking, alerts; print-friendly)
+- `out/summary.json` — title, description, price hints, headings, links
+- `out/history.jsonl` — one line per URL per run; schedule it with cron /
+  GitHub Actions and the history graph grows by itself
+- `--csv` comparison sheet and `--pdf` report when requested
 
-Example console output:
+## 🎯 Features
 
-```text
-Title : Wireless Vacuum Cleaner
-Prices: ₹799, ₹1,199, ₹749
-Words : 412
-Saved : out/page.md and out/summary.json
-```
+- **Competitor compare** — cheapest first, gap % vs the winner
+- **Market insight** — cheapest, average, spread, history depth at a glance
+- **Price history** — repeated runs build a trend line per store
+- **Alerts** — target price (`--alert-below`) and drop % (`--alert-drop-pct`);
+  exit code `3` when an alert fires, handy for cron/CI
+- **Reports** — self-contained HTML dashboard + dependency-free PDF
+- **Safe** — API key only from the environment, never written to disk;
+  all page text is HTML-escaped in reports
 
-## Why
-
-Checking supplier and competitor pages by hand is slow, and copy-pasting
-from a browser drags in navigation, popups and tracking junk. Firecrawl
-returns the main content as Markdown in one API call, so this script stays
-about 100 lines with zero dependencies.
-
-## Tests
+## 🧪 Tests
 
 ```bash
-python3 -m pytest tests/ -q
+python3 -m pytest tests/ -q   # 7 tests: parsing, compare, CSV, history,
+                              # alerts, demo dashboard, PDF, HTML escaping
 ```
 
 ## Notes
 
 - Python 3.10+, standard library only.
-- Your API key is read from the `FIRECRAWL_API_KEY` environment variable
-  and is never stored in this repo.
 - Respect each site's terms and robots rules; scrape pages you are
   allowed to access, at a sensible rate.
 
 ## License
 
 MIT
-
-## Price history, competitor compare, CSV, alerts
-
-Pass several product URLs to compare competitors in one run. Every run
-appends to `out/history.jsonl`, so scheduled runs build a price history.
-
-```bash
-python3 scout.py https://shop.example/vacuum https://rival.example/vacuum \
-  --csv out/compare.csv --alert-below 700 --alert-drop-pct 10
-```
-
-- Comparison ranks cheapest first with `vs_cheapest_pct`.
-- `--csv` writes url, title, lowest price, gap %, price hints, word count.
-- `--alert-below N` fires when the lowest price hits your target;
-  `--alert-drop-pct N` fires on a drop vs the last history entry.
-  Exit code `3` means an alert fired (handy for cron / GitHub Actions).

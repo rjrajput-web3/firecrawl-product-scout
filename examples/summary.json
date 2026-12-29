@@ -1,0 +1,70 @@
+[
+  {
+    "url": "https://supplier-a.example/vacuum",
+    "title": "Supplier A",
+    "description": "Demo product page",
+    "price_hints": [
+      "₹749",
+      "₹999"
+    ],
+    "lowest_price": 749.0,
+    "headings": [
+      "Supplier A",
+      "Features"
+    ],
+    "links": [],
+    "word_count": 420,
+    "vs_cheapest_pct": 0.0
+  },
+  {
+    "url": "https://buyzenvora.myshopify.com/products/wireless-portable-vacuum-cleaner",
+    "title": "Zenvora Store",
+    "description": "Demo product page",
+    "price_hints": [
+      "₹799",
+      "₹1,199"
+    ],
+    "lowest_price": 799.0,
+    "headings": [
+      "Zenvora Store",
+      "Features"
+    ],
+    "links": [],
+    "word_count": 420,
+    "vs_cheapest_pct": 6.7
+  },
+  {
+    "url": "https://rival-c.example/vacuum",
+    "title": "Rival Store C",
+    "description": "Demo product page",
+    "price_hints": [
+      "₹849",
+      "₹1,099"
+    ],
+    "lowest_price": 849.0,
+    "headings": [
+      "Rival Store C",
+      "Features"
+    ],
+    "links": [],
+    "word_count": 420,
+    "vs_cheapest_pct": 13.4
+  },
+  {
+    "url": "https://marketplace-b.example/vacuum",
+    "title": "Marketplace B",
+    "description": "Demo product page",
+    "price_hints": [
+      "₹899",
+      "₹1,299"
+    ],
+    "lowest_price": 899.0,
+    "headings": [
+      "Marketplace B",
+      "Features"
+    ],
+    "links": [],
+    "word_count": 420,
+    "vs_cheapest_pct": 20.0
+  }
+]

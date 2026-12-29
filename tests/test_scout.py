@@ -60,3 +60,18 @@ def test_csv_and_history_and_alerts():
     assert check_alerts(_s("a", 800), prev_price=1000, drop_pct=10)
     assert check_alerts(_s("a", 800), below=850)
     assert not check_alerts(_s("a", 950), prev_price=1000, drop_pct=10, below=900)
+
+from scout import demo_data, build_dashboard, write_pdf
+def test_demo_dashboard_and_pdf():
+    rows, hist = demo_data()
+    assert rows[0]["lowest_price"] == 749 and len(hist) == 20
+    page = build_dashboard(rows, hist, ["ALERT demo"])
+    assert "Product <em>Scout</em>" in page and "Competitor price chart" in page
+    assert "Price history" in page and "<svg" in page and "ALERT demo" in page
+    import tempfile, pathlib
+    d = pathlib.Path(tempfile.mkdtemp())
+    write_pdf(d/"r.pdf", rows, hist, [])
+    assert (d/"r.pdf").read_bytes().startswith(b"%PDF-1.4")
+def test_dashboard_escapes_html():
+    rows=[{"url":"https://x.example","title":"<script>x</script>","lowest_price":10,"price_hints":[],"word_count":1}]
+    assert "<script>x</script>" not in build_dashboard(rows, [], [])

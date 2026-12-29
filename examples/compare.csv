@@ -1,0 +1,5 @@
+url,title,lowest_price,vs_cheapest_pct,price_hints,word_count
+https://supplier-a.example/vacuum,Supplier A,749.0,0.0,₹749 | ₹999,420
+https://buyzenvora.myshopify.com/products/wireless-portable-vacuum-cleaner,Zenvora Store,799.0,6.7,"₹799 | ₹1,199",420
+https://rival-c.example/vacuum,Rival Store C,849.0,13.4,"₹849 | ₹1,099",420
+https://marketplace-b.example/vacuum,Marketplace B,899.0,20.0,"₹899 | ₹1,299",420
