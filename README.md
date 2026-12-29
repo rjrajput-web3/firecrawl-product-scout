@@ -53,3 +53,19 @@ python3 -m pytest tests/ -q
 ## License
 
 MIT
+
+## Price history, competitor compare, CSV, alerts
+
+Pass several product URLs to compare competitors in one run. Every run
+appends to `out/history.jsonl`, so scheduled runs build a price history.
+
+```bash
+python3 scout.py https://shop.example/vacuum https://rival.example/vacuum \
+  --csv out/compare.csv --alert-below 700 --alert-drop-pct 10
+```
+
+- Comparison ranks cheapest first with `vs_cheapest_pct`.
+- `--csv` writes url, title, lowest price, gap %, price hints, word count.
+- `--alert-below N` fires when the lowest price hits your target;
+  `--alert-drop-pct N` fires on a drop vs the last history entry.
+  Exit code `3` means an alert fired (handy for cron / GitHub Actions).
